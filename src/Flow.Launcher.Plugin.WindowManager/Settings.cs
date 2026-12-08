@@ -12,7 +12,7 @@ public class Settings : BaseModel
         get => _sizeInterval;
         set
         {
-            if ((value > 0 || value < 100) && _sizeInterval != value)
+            if ((value >= 1 && value <= 99) && _sizeInterval != value)
             {
                 _sizeInterval = value;
                 OnPropertyChanged();
@@ -26,7 +26,7 @@ public class Settings : BaseModel
         get => _reasonableSizeWidth;
         set
         {
-            if ((value > 0 || value < 100) && _reasonableSizeWidth != value)
+            if ((value >= 1 && value <= 99) && _reasonableSizeWidth != value)
             {
                 _reasonableSizeWidth = value;
                 OnPropertyChanged();
@@ -40,7 +40,7 @@ public class Settings : BaseModel
         get => _reasonableSizeHeight;
         set
         {
-            if ((value > 0 || value < 100) && _reasonableSizeHeight != value)
+            if ((value >= 1 && value <= 99) && _reasonableSizeHeight != value)
             {
                 _reasonableSizeHeight = value;
                 OnPropertyChanged();
