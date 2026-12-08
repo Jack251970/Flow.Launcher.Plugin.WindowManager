@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Windows;
 using Windows.Win32;
@@ -43,7 +44,7 @@ internal class MonitorInfo
         bool ok = PInvoke.EnumDisplayMonitors(hdc, (RECT?)null, callback, dwData);
         if (!ok)
         {
-            Marshal.ThrowExceptionForHR(Marshal.GetLastWin32Error());
+            throw new Win32Exception(Marshal.GetLastWin32Error());
         }
         return list;
     }
@@ -62,7 +63,6 @@ internal class MonitorInfo
             if (monitor == nearestMonitor)
             {
                 nearestMonitorInfo = new MonitorInfo(monitor, rect);
-                return false;
             }
             return true;
         });
@@ -71,9 +71,9 @@ internal class MonitorInfo
         bool ok = PInvoke.EnumDisplayMonitors(hdc, (RECT?)null, callback, dwData);
         if (!ok)
         {
-            Marshal.ThrowExceptionForHR(Marshal.GetLastWin32Error());
+            throw new Win32Exception(Marshal.GetLastWin32Error());
         }
-        return nearestMonitorInfo;
+        return nearestMonitorInfo ?? throw new InvalidOperationException("No display monitor found for the window.");
     }
 
     private readonly HMONITOR _monitor;
@@ -85,7 +85,7 @@ internal class MonitorInfo
             new Point(rect->right, rect->bottom));
         _monitor = monitor;
         var info = new MONITORINFOEXW() { monitorInfo = new MONITORINFO() { cbSize = (uint)sizeof(MONITORINFOEXW) } };
-        GetMonitorInfo(monitor, ref info);
+        if (!GetMonitorInfo(monitor, ref info)) throw new Win32Exception(Marshal.GetLastWin32Error());
         RectWork =
             new Rect(new Point(info.monitorInfo.rcWork.left, info.monitorInfo.rcWork.top),
             new Point(info.monitorInfo.rcWork.right, info.monitorInfo.rcWork.bottom));

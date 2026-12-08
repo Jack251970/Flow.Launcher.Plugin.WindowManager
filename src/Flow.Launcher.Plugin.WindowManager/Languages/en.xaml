@@ -89,4 +89,6 @@
     <system:String x:Key="flowlauncher_plugin_windowmanager_reasonablesize_width">Reasonable size width:</system:String>
     <system:String x:Key="flowlauncher_plugin_windowmanager_reasonablesize_height">Reasonable size height:</system:String>
 
+    <system:String x:Key="flowlauncher_plugin_windowmanager_layout_subtitle">Arrange visible resizable windows on the foreground monitor and current virtual desktop</system:String>
+    <system:String x:Key="flowlauncher_plugin_windowmanager_layout_restore_subtitle">Undo the last group layout on the foreground monitor and current virtual desktop</system:String>
 </ResourceDictionary>

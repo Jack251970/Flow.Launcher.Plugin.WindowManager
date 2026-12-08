@@ -9,6 +9,7 @@ GetWindowRect
 SetWindowPos
 ShowWindow
 IsZoomed
+IsIconic
 
-SendMessage
+PostMessage
 WM_CLOSE
