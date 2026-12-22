@@ -89,4 +89,6 @@
     <system:String x:Key="flowlauncher_plugin_windowmanager_reasonablesize_width">合理大小寬度：</system:String>
     <system:String x:Key="flowlauncher_plugin_windowmanager_reasonablesize_height">合理大小高度：</system:String>
 
+    <system:String x:Key="flowlauncher_plugin_windowmanager_layout_subtitle">排列前景顯示器和目前虛擬桌面上的可見可調整大小的視窗</system:String>
+    <system:String x:Key="flowlauncher_plugin_windowmanager_layout_restore_subtitle">復原前景顯示器和目前虛擬桌面上的上一次視窗配置</system:String>
 </ResourceDictionary>
